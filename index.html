@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Windows Activator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sky-0:#f0f9ff; --sky-1:#e0f2fe; --sky-2:#bae6fd; --sky-3:#7dd3fc;
+      --accent:#0ea5e9; --accent-dk:#0369a1; --accent-lt:#38bdf8;
+      --white:#ffffff; --text:#082f49; --text-2:#0c4a6e; --muted:#4a8fb5;
+      --card-bg:rgba(255,255,255,0.88); --r-xl:32px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--sky-0); min-height:100vh; overflow-x:hidden; }
+    .bg {
+      position:fixed; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 900px 600px at 10% 20%,rgba(125,211,252,.35) 0%,transparent 70%),
+        radial-gradient(ellipse 700px 500px at 90% 80%,rgba(56,189,248,.28) 0%,transparent 70%),
+        linear-gradient(170deg,#f0f9ff 0%,#e0f2fe 50%,#bae6fd 100%);
+    }
+    .bg-grid {
+      position:fixed; inset:0; z-index:0;
+      background-image:linear-gradient(rgba(14,165,233,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,.06) 1px,transparent 1px);
+      background-size:60px 60px;
+    }
+    .page { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:48px 20px 60px; }
+    /* nav */
+    nav { width:100%; max-width:900px; display:flex; align-items:center; justify-content:space-between; margin-bottom:52px; animation:fadeDown .6s cubic-bezier(.22,1,.36,1) both; }
+    .nav-logo { display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:1.05rem; color:var(--text); text-decoration:none; }
+    .nav-logo-icon { width:34px; height:34px; background:linear-gradient(135deg,var(--accent),var(--accent-dk)); border-radius:9px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(14,165,233,.3); }
+    .nav-logo-icon svg { width:18px; height:18px; fill:#fff; }
+    .nav-badge { font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); background:rgba(14,165,233,.1); border:1px solid rgba(14,165,233,.22); padding:4px 12px; border-radius:100px; }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+    /* hero */
+    .hero { width:100%; max-width:900px; text-align:center; margin-bottom:48px; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:7px; font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); background:rgba(14,165,233,.08); border:1px solid rgba(14,165,233,.2); padding:6px 16px; border-radius:100px; margin-bottom:22px; animation:fadeUp .5s .1s both; }
+    .hero-eyebrow::before { content:''; width:7px; height:7px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+    h1 { font-family:'Sora',sans-serif; font-size:clamp(2.4rem,6vw,4rem); font-weight:900; color:var(--text); line-height:1.1; letter-spacing:-.02em; margin-bottom:18px; animation:fadeUp .5s .18s both; }
+    h1 .accent { color:var(--accent); }
+    h1 .thin { font-weight:300; color:var(--text-2); }
+    .hero-sub { font-size:clamp(1rem,2.2vw,1.15rem); color:var(--muted); line-height:1.65; max-width:480px; margin:0 auto 38px; animation:fadeUp .5s .26s both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; animation:fadeUp .5s .32s both; }
+    .chip { display:inline-flex; align-items:center; gap:7px; background:var(--white); border:1.5px solid var(--sky-2); color:var(--text-2); font-size:.82rem; font-weight:600; padding:7px 15px; border-radius:100px; box-shadow:0 2px 8px rgba(14,165,233,.08); }
+    .chip-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+    /* video card */
+    .video-card { width:100%; max-width:900px; background:var(--card-bg); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1.5px solid rgba(255,255,255,.95); border-radius:var(--r-xl); box-shadow:0 24px 60px rgba(14,165,233,.14),0 2px 0 rgba(255,255,255,.8) inset; overflow:hidden; margin-bottom:28px; animation:cardIn .7s .08s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes cardIn { from{opacity:0;transform:translateY(30px) scale(.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .video-header { display:flex; align-items:center; justify-content:space-between; padding:22px 28px 0; }
+    .video-title-row { display:flex; align-items:center; gap:12px; }
+    .video-icon { width:40px; height:40px; background:linear-gradient(135deg,var(--accent),var(--accent-dk)); border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 14px rgba(14,165,233,.3); }
+    .video-icon svg { width:18px; height:18px; fill:#fff; }
+    .video-title-text h3 { font-family:'Sora',sans-serif; font-size:.98rem; font-weight:700; color:var(--text); }
+    .video-title-text p { font-size:.75rem; color:var(--muted); margin-top:2px; }
+    .video-dur { font-size:.75rem; font-weight:600; color:var(--muted); background:var(--sky-1); border:1px solid var(--sky-2); padding:4px 10px; border-radius:7px; }
+    .video-player { position:relative; margin:18px 28px 0; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#0c2d48,#082f49); aspect-ratio:16/9; cursor:pointer; }
+    .video-player video { width:100%; height:100%; object-fit:cover; display:block; border-radius:16px; }
+    .thumb-pattern { position:absolute; inset:0; border-radius:16px; background-image:repeating-linear-gradient(45deg,rgba(14,165,233,.06) 0px,rgba(14,165,233,.06) 2px,transparent 2px,transparent 30px); }
+    .thumb-grid { position:absolute; inset:0; border-radius:16px; background-image:linear-gradient(rgba(125,211,252,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.08) 1px,transparent 1px); background-size:40px 40px; }
+    .play-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(135deg,rgba(8,47,73,.72) 0%,rgba(14,165,233,.18) 100%); backdrop-filter:blur(2px); transition:opacity .3s ease; border-radius:16px; }
+    .play-overlay.hidden { opacity:0; pointer-events:none; }
+    .play-btn { width:80px; height:80px; background:linear-gradient(135deg,var(--accent-lt),var(--accent-dk)); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 16px rgba(14,165,233,.18),0 12px 36px rgba(14,165,233,.45); transition:transform .2s,box-shadow .2s; margin-bottom:14px; }
+    .play-btn:hover { transform:scale(1.1); box-shadow:0 0 0 20px rgba(14,165,233,.15),0 16px 44px rgba(14,165,233,.55); }
+    .play-btn svg { width:34px; height:34px; fill:#fff; margin-left:4px; }
+    .play-label { font-family:'Sora',sans-serif; font-size:.85rem; font-weight:600; color:rgba(255,255,255,.9); letter-spacing:.04em; }
+    .video-controls { padding:14px 28px 22px; display:flex; align-items:center; gap:14px; }
+    .progress-bar { flex:1; height:4px; background:var(--sky-1); border-radius:4px; overflow:hidden; cursor:pointer; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent-lt),var(--accent)); border-radius:4px; transition:width .1s linear; }
+    .vol-btn { background:none; border:none; cursor:pointer; color:var(--muted); display:flex; align-items:center; padding:4px; border-radius:6px; transition:color .15s,background .15s; }
+    .vol-btn:hover { color:var(--accent); background:rgba(14,165,233,.08); }
+    .vol-btn svg { width:18px; height:18px; fill:currentColor; }
+    .time-label { font-size:.75rem; font-weight:600; color:var(--muted); white-space:nowrap; min-width:70px; text-align:right; }
+    /* action card */
+    .action-card { width:100%; max-width:900px; background:var(--card-bg); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border:1.5px solid rgba(255,255,255,.95); border-radius:var(--r-xl); box-shadow:0 24px 60px rgba(14,165,233,.12),0 2px 0 rgba(255,255,255,.8) inset; padding:36px 40px; display:flex; align-items:center; justify-content:space-between; gap:32px; animation:cardIn .7s .18s cubic-bezier(.22,1,.36,1) both; }
+    .action-info { flex:1; }
+    .action-info h2 { font-family:'Sora',sans-serif; font-size:1.35rem; font-weight:800; color:var(--text); margin-bottom:7px; }
+    .action-info p { font-size:.88rem; color:var(--muted); line-height:1.6; }
+    .action-meta { display:flex; gap:22px; margin-top:20px; }
+    .meta-item { display:flex; flex-direction:column; gap:3px; }
+    .meta-val { font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:800; color:var(--text); }
+    .meta-lbl { font-size:.7rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
+    .meta-sep { width:1px; background:var(--sky-2); align-self:stretch; }
+    .action-right { display:flex; flex-direction:column; align-items:center; gap:12px; flex-shrink:0; }
+    .btn-dl { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,var(--accent-lt) 0%,var(--accent) 40%,var(--accent-dk) 100%); color:#fff; font-family:'Sora',sans-serif; font-size:1rem; font-weight:700; text-decoration:none; padding:16px 36px; border-radius:14px; border:none; cursor:pointer; white-space:nowrap; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(14,165,233,.4),0 1px 0 rgba(255,255,255,.25) inset; transition:transform .18s,box-shadow .18s,filter .18s; }
+    .btn-dl::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 60%); border-radius:inherit; pointer-events:none; }
+    .btn-dl:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 16px 40px rgba(14,165,233,.5),0 1px 0 rgba(255,255,255,.25) inset; filter:brightness(1.06); }
+    .btn-dl:active { transform:translateY(0) scale(.99); }
+    .btn-dl svg { width:20px; height:20px; fill:#fff; flex-shrink:0; }
+    .btn-dl .ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,.35); transform:scale(0); animation:rippleAnim .55s linear; pointer-events:none; }
+    @keyframes rippleAnim { to{transform:scale(5);opacity:0} }
+    .btn-note { font-size:.75rem; color:var(--muted); text-align:center; line-height:1.5; }
+    .btn-note strong { color:var(--accent-dk); }
+    footer { position:relative; z-index:1; margin-top:36px; text-align:center; font-size:.78rem; color:#6aaccc; animation:fadeUp .5s .7s both; }
+    @media(max-width:680px) {
+      .action-card{flex-direction:column;text-align:center;padding:28px 24px}
+      .action-meta{justify-content:center}
+      .action-right{width:100%}
+      .btn-dl{width:100%}
+      .video-header{padding:16px 18px 0}
+      .video-player{margin:14px 18px 0}
+      .video-controls{padding:12px 18px 18px}
+      nav{margin-bottom:36px}
+    }
+    @media(max-width:420px) {
+      .chips{gap:7px} .chip{font-size:.76rem;padding:6px 12px} h1{font-size:2rem}
+    }
+  </style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bg-grid"></div>
+<div class="page">
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 5.545L10.5 4.5v7.09H3V5.545zM11.5 4.36L21 3v8.59H11.5V4.36zM3 12.41h7.5v7.09L3 18.455V12.41zM11.5 12.41H21V21l-9.5-1.36V12.41z"/></svg>
+      </div>
+      WinActivator
+    </a>
+    <span class="nav-badge">✦ Free & No Ads</span>
+  </nav>
+
+  <header class="hero">
+    <h1>Activate <span class="accent">Windows 11</span><br/><span class="thin">in seconds — for free.</span></h1>
+    <p class="hero-sub">The fastest, cleanest way to activate Windows 11.<br/>No bloatware, no accounts, no risk.</p>
+    <div class="chips">
+      <span class="chip"><span class="chip-dot"></span>Windows 11</span>
+      <span class="chip"><span class="chip-dot"></span>Instant Activation</span>
+      <span class="chip"><span class="chip-dot"></span>100% Safe &amp; Clean</span>
+      <span class="chip"><span class="chip-dot"></span>Works Offline</span>
+    </div>
+  </header>
+
+  <div class="video-card">
+    <div class="video-header">
+      <div class="video-title-row">
+        <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-title-text">
+          <h3>How to Use Windows Activator</h3>
+          <p>Step-by-step activation guide</p>
+        </div>
+      </div>
+      <span class="video-dur">0:30</span>
+    </div>
+    <div class="video-player" id="playerWrap">
+      <div class="thumb-pattern"></div>
+      <div class="thumb-grid"></div>
+      <video id="vid" preload="metadata"><source src="./HowToUse.mp4" type="video/mp4"></video>
+      <div class="play-overlay" id="playOverlay">
+        <div class="play-btn" id="playBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <span class="play-label">Watch Tutorial</span>
+      </div>
+    </div>
+    <div class="video-controls">
+      <button class="vol-btn" id="volBtn" title="Mute / Unmute">
+        <svg id="volIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="time-label" id="timeLabel">0:00 / -:--</span>
+    </div>
+  </div>
+
+  <div class="action-card">
+    <div class="action-info">
+      <h2>Ready to activate your Windows?</h2>
+      <p>Download the tool, run as administrator,<br/>and you're done in under 30 seconds.</p>
+      <div class="action-meta">
+        <div class="meta-item"><span class="meta-val">v2.0</span><span class="meta-lbl">Version</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><span class="meta-val">~11 MB</span><span class="meta-lbl">Size</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><span class="meta-val">Win 11</span><span class="meta-lbl">Supports</span></div>
+      </div>
+    </div>
+    <div class="action-right">
+      <a href="#" class="btn-dl" id="dlBtn">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Download Now — Free
+      </a>
+      <p class="btn-note">No account needed &nbsp;·&nbsp; <strong>100% free</strong></p>
+    </div>
+  </div>
+
+  <footer>© 2026 Windows Activator &nbsp;·&nbsp; Free to use &nbsp;·&nbsp; No ads <br> Dev. Mohamad Gawdat</footer>
+</div>
+
+<script>
+  const vid=document.getElementById('vid'),playOverlay=document.getElementById('playOverlay'),playBtn=document.getElementById('playBtn'),progressFill=document.getElementById('progressFill'),progressBar=document.getElementById('progressBar'),timeLabel=document.getElementById('timeLabel'),volBtn=document.getElementById('volBtn'),volIcon=document.getElementById('volIcon');
+  function fmt(s){const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+sec.toString().padStart(2,'0');}
+  function togglePlay(){if(vid.paused){vid.play();playOverlay.classList.add('hidden');}else{vid.pause();playOverlay.classList.remove('hidden');}}
+  playBtn.addEventListener('click',e=>{e.stopPropagation();togglePlay();});
+  playOverlay.addEventListener('click',togglePlay);
+  vid.addEventListener('click',togglePlay);
+  vid.addEventListener('loadedmetadata',()=>{timeLabel.textContent='0:00 / '+fmt(vid.duration);});
+  vid.addEventListener('timeupdate',()=>{if(!vid.duration)return;progressFill.style.width=(vid.currentTime/vid.duration*100)+'%';timeLabel.textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration);});
+  vid.addEventListener('ended',()=>{playOverlay.classList.remove('hidden');progressFill.style.width='0%';});
+  progressBar.addEventListener('click',e=>{const r=progressBar.getBoundingClientRect();if(vid.duration)vid.currentTime=((e.clientX-r.left)/r.width)*vid.duration;});
+  const mutedPath='M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z';
+  const unmuteP='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z';
+  volBtn.addEventListener('click',()=>{vid.muted=!vid.muted;volIcon.querySelector('path').setAttribute('d',vid.muted?mutedPath:unmuteP);});
+  document.getElementById('dlBtn').addEventListener('click',function(e){
+    const btn=this,circle=document.createElement('span'),d=Math.max(btn.clientWidth,btn.clientHeight),r=d/2,rect=btn.getBoundingClientRect();
+    circle.className='ripple';
+    circle.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-rect.left-r)+'px;top:'+(e.clientY-rect.top-r)+'px';
+    btn.querySelector('.ripple')?.remove();btn.appendChild(circle);
+    window.location.href = './windows11_activator_2.exe';
+  });
+</script>
+</body>
+</html>
